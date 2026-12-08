@@ -58,6 +58,8 @@ Table.format(people, style: :cyan_alt)
 Table.format(people, style: :cyan_mult)
 ```
 
+If on GitHub, you can click on any of the images below to enlarge it.
+
 ## ![light](images/light.png)
 
 ## ![light_alt](images/light_alt.png)
