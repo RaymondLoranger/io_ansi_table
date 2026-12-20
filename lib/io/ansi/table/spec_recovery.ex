@@ -1,7 +1,9 @@
 defmodule IO.ANSI.Table.SpecRecovery do
   @moduledoc """
-  Makes processes under the spec supervisor fault-tolerant. If any crashes (or
-  is killed), it is immediately restarted and the system remains undisturbed.
+  Makes processes under the spec supervisor fault-tolerant.
+
+  If any crashes (or is killed), it is immediately restarted and the system
+  remains undisturbed.
   """
 
   use GenServer

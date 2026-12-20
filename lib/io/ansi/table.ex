@@ -4,6 +4,7 @@
 defmodule IO.ANSI.Table do
   @moduledoc """
   Writes data to `:stdio` as a table with borders and colors.
+
   Can choose a table style to change the look of the table.
 
   ##### Inspired by the book [Programming Elixir](https://pragprog.com/titles/elixir16/programming-elixir-1-6) by Dave Thomas.
@@ -17,6 +18,7 @@ defmodule IO.ANSI.Table do
 
   @doc """
   Starts a new table spec server process and supervises it.
+
   Upon request (see `format/2`), the server will write data from a list of
   maps to `:stdio` as a table formatted according to `headers` and `options`.
 
@@ -68,6 +70,7 @@ defmodule IO.ANSI.Table do
 
   @doc """
   Stops a table spec server process normally. It won't be restarted.
+
   The table spec server to stop is identified by option `:spec_name`.
 
   See `IO.ANSI.Table.Options` for a list of all options in this API.
@@ -103,7 +106,9 @@ defmodule IO.ANSI.Table do
   end
 
   @doc """
-  Sends a request to the table spec server identified by option `:spec_name`.
+  Formats and outputs `maps` using the table spec from the server identified by
+  option `:spec_name`.
+
   The server will write data from `maps` to `:stdio` as a table formatted
   according to its spec and `options`.
 
@@ -182,8 +187,7 @@ defmodule IO.ANSI.Table do
   end
 
   @doc """
-  Sends a request to the table spec server identified by option `:spec_name`.
-  Returns the server's table spec.
+  Fetches the table spec from the server identified by option `:spec_name`.
 
   See `IO.ANSI.Table.Options` for a list of all options in this API.
 
@@ -224,8 +228,7 @@ defmodule IO.ANSI.Table do
   end
 
   @doc """
-  Sends a request to the table spec server identified by option `:spec_name`
-  to update its table spec using the given `options`.
+  Updates the table spec on the table spec server using the given `options`.
 
   See `IO.ANSI.Table.Options` for a list of all options in this API.
 
@@ -361,8 +364,10 @@ defmodule IO.ANSI.Table do
   end
 
   @doc """
-  Returns the PID of the spec server process registered via the
-  given `spec_name`, or `nil` if no such process is registered.
+  Returns the PID of the spec server process registered via the given
+  `spec_name`.
+
+  Returns `nil` if no such process is registered.
   """
   @spec spec_pid(String.t()) :: pid | nil
   def spec_pid(spec_name), do: SpecServer.via(spec_name) |> GenServer.whereis()
