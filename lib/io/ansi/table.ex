@@ -3,9 +3,7 @@
 # └───────────────────────────────────────────────────────────┘
 defmodule IO.ANSI.Table do
   @moduledoc """
-  Writes data to `:stdio` as a table with borders and colors.
-
-  Can choose a table style to change the look of the table.
+  Writes tables to `:stdio` with custom borders, colors, and styles.
 
   ##### Inspired by the book [Programming Elixir](https://pragprog.com/titles/elixir16/programming-elixir-1-6) by Dave Thomas.
   """
