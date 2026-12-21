@@ -6,7 +6,7 @@ defmodule IO.ANSI.Table.Spec.LeftMargin do
   alias IO.ANSI.Plus, as: ANSI
   alias IO.ANSI.Table.Spec
 
-  @doc """
+  @doc ~S"""
   Derives the left margin of a table.
 
   ## Examples
