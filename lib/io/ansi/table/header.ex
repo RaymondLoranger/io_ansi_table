@@ -130,7 +130,7 @@ defmodule IO.ANSI.Table.Header do
 
   defp titlecase(header, _spec), do: inspect(header)
 
-  # fix({" Of ", " of "}, "Nbr Of Yrs") => "Nbr of Yrs"
+  # fix({" Of ", " of "}, "Nbr Of Yrs") -> "Nbr of Yrs"
   @spec fix(tuple, String.t()) :: String.t()
   defp fix({key, value}, title), do: String.replace(title, key, value)
 end

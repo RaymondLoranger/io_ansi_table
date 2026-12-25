@@ -139,6 +139,7 @@ defmodule IO.ANSI.Table do
   ## Notes
 
     - Option `:spec_name` defaults to the current app name (as a string).
+    - Invocation from a remote shell is only supported for the synchronous call.
 
   ## Examples
 

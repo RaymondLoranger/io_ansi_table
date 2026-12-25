@@ -4,7 +4,7 @@ defmodule IO.ANSI.Table.Mixfile do
   def project do
     [
       app: :io_ansi_table,
-      version: "1.0.52",
+      version: "1.0.53",
       elixir: "~> 1.11",
       start_permanent: Mix.env() == :prod,
       name: "IO ANSI Table",
@@ -13,7 +13,15 @@ defmodule IO.ANSI.Table.Mixfile do
       package: package(),
       # aliases: aliases(),
       deps: deps(),
-      docs: [main: "readme", extras: ["README.md"]]
+      docs: docs()
+    ]
+  end
+
+  defp docs do
+    [
+      main: "readme",
+      extras: ["README.md"],
+      assets: %{"images" => "images"}
     ]
   end
 

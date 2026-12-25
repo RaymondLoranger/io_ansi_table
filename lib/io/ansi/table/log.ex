@@ -3,25 +3,7 @@ defmodule IO.ANSI.Table.Log do
 
   import IO.ANSI.Table.SpecServer, only: [via: 1]
 
-  info :apps_started, {apps, args, env} do
-    """
-    \nApplications started at 'compile time'...
-    • Call: 'Application.ensure_all_started/1'
-    • Arguments: #{inspect(args)}
-    • Apps started: #{inspect(apps) |> maybe_break(16)}
-    #{from(env, __MODULE__)}\
-    """
-  end
-
-  error :error_starting_app, {reason, apps, env} do
-    """
-    \nError starting application at 'compile time'...
-    • Call: 'Application.ensure_all_started/1'
-    • Arguments: #{inspect(apps)}
-    • Reason: #{inspect(reason) |> maybe_break(10)}
-    #{from(env, __MODULE__)}\
-    """
-  end
+  require Logger
 
   error :terminating, {reason, spec, env} do
     """
@@ -136,5 +118,28 @@ defmodule IO.ANSI.Table.Log do
     • Spec: #{inspect(spec) |> maybe_break(8)}
     #{from(env, __MODULE__)}\
     """
+  end
+
+  info :apps_started, {apps, args, env} do
+    """
+    \nApplications started at 'compile time'...
+    • Function invoked: 'Application.ensure_all_started/1'
+    • Arguments: #{inspect(args)}
+    • Apps started: #{inspect(apps) |> maybe_break(16)}
+    #{from(env, __MODULE__)}\
+    """
+  end
+
+  # Log to both log files and console...
+
+  @spec error(atom, tuple) :: :ok
+  def error(:error_starting_app, {reason, apps, env}) do
+    Logger.error("""
+    \nError starting application at 'compile time'...
+    • Function invoked: 'Application.ensure_all_started/1'
+    • Arguments: #{inspect(apps)}
+    • Reason: #{inspect(reason) |> maybe_break(10)}
+    #{from(env, __MODULE__)}\
+    """)
   end
 end

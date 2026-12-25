@@ -115,7 +115,7 @@ defmodule IO.ANSI.Table.SpecServer do
     spec
   end
 
-  # E.g. #PID<0.104.0> => %{"node" => "0", "process" => "104", "serial" => "0"}
+  # E.g. #PID<0.104.0> -> %{"node" => "0", "process" => "104", "serial" => "0"}
   # @spec pid_to_map(pid) :: map
   # defp pid_to_map(pid) when is_pid(pid) do
   #   ~r/<(?<node>\d+)\.(?<process>\d+)\.(?<serial>\d+)>/
